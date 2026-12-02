@@ -1,1 +1,29 @@
-/* Block styles — layout is Tailwind utilities in render.php. */
+/* Block styles — layout is primarily Tailwind utilities in render.php. */
+.wp-block-awards-gallery-testimonials [data-carousel-nav] > div:first-child {
+  left: -4rem;
+  right: -4rem;
+  top: 50%;
+  display: flex;
+  position: absolute;
+  z-index: 20;
+  transform: translateY(-50%);
+  justify-content: space-between;
+}
+.wp-block-awards-gallery-testimonials [data-carousel-nav] > div:first-child button {
+  pointer-events: auto;
+}
+@media (max-width: 767px) {
+  .wp-block-awards-gallery-testimonials [data-carousel-nav] > div:first-child {
+    left: -2rem;
+    right: -2rem;
+  }
+  .wp-block-awards-gallery-testimonials [data-carousel-nav] > div:first-child button {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wp-block-awards-gallery-testimonials [data-carousel-nav] > div:first-child {
+    left: -1.5rem;
+    right: -1.5rem;
+  }
+}
