@@ -32,6 +32,12 @@ export default function Edit({ attributes, setAttributes }) {
               __nextHasNoMarginBottom
             />
           ) : null}
+          {attributes.carousel ? (
+            <>
+              <ToggleControl label={__('Show arrows', 'awards-gallery-theme')} checked={attributes.showArrows} onChange={set('showArrows')} __nextHasNoMarginBottom />
+              <ToggleControl label={__('Show navigation dots', 'awards-gallery-theme')} checked={attributes.showDots} onChange={set('showDots')} __nextHasNoMarginBottom />
+            </>
+          ) : null}
           {attributes.carousel && attributes.autoplay ? (
             <RangeControl
               label={__('Seconds per slide', 'awards-gallery-theme')}

@@ -37,6 +37,14 @@
       "type": "number",
       "default": 5
     },
+    "showArrows": {
+      "type": "boolean",
+      "default": true
+    },
+    "showDots": {
+      "type": "boolean",
+      "default": true
+    },
     "items": {
       "type": "array",
       "default": [

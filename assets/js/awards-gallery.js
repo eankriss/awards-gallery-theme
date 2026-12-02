@@ -466,6 +466,8 @@
 		var dotsWrap = root.querySelector( '[data-carousel-dots]' );
 		var prev = root.querySelector( '[data-carousel-prev]' );
 		var next = root.querySelector( '[data-carousel-next]' );
+		var showArrows = root.getAttribute( 'data-show-arrows' ) !== '0';
+		var showDots = root.getAttribute( 'data-show-dots' ) !== '0';
 		var cards = Array.prototype.slice.call( track.children );
 		var dots = [];
 		if ( ! cards.length ) {
@@ -506,8 +508,11 @@
 
 		var build = function () {
 			var overflowing = maxScroll() > 2;
-			nav.classList.toggle( 'hidden', ! overflowing );
-			nav.classList.toggle( 'flex', overflowing );
+			nav.classList.toggle( 'hidden', ! overflowing || ( ! showArrows && ! showDots ) );
+			nav.classList.toggle( 'flex', overflowing && ( showArrows || showDots ) );
+			if ( prev ) prev.classList.toggle( 'hidden', ! showArrows );
+			if ( next ) next.classList.toggle( 'hidden', ! showArrows );
+			if ( dotsWrap ) dotsWrap.classList.toggle( 'hidden', ! showDots );
 			dotsWrap.innerHTML = '';
 			dots = [];
 			if ( overflowing ) {
@@ -524,8 +529,8 @@
 			update();
 		};
 
-		prev.addEventListener( 'click', function () { go( current() - 1 ); } );
-		next.addEventListener( 'click', function () { go( current() + 1 ); } );
+		if ( prev ) prev.addEventListener( 'click', function () { go( current() - 1 ); } );
+		if ( next ) next.addEventListener( 'click', function () { go( current() + 1 ); } );
 
 		var raf;
 		track.addEventListener( 'scroll', function () {
@@ -542,11 +547,7 @@
 
 		// Auto-slide: holds while hovered, touched, keyboard-focused, off screen or in a hidden tab.
 		var delay = parseInt( root.getAttribute( 'data-autoplay' ), 10 );
-		var pauseBtn = root.querySelector( '[data-carousel-pause]' );
 		if ( ! delay || reduce ) {
-			if ( pauseBtn ) {
-				pauseBtn.remove();
-			}
 			return;
 		}
 
@@ -594,11 +595,18 @@
 			set( 'hidden', false );
 		}
 
-		pauseBtn.addEventListener( 'click', function () {
-			var stop = ! hold.stopped;
-			pauseBtn.setAttribute( 'aria-pressed', String( stop ) );
-			pauseBtn.setAttribute( 'aria-label', pauseBtn.getAttribute( stop ? 'data-label-play' : 'data-label-pause' ) );
-			set( 'stopped', stop );
+	} );
+
+	document.querySelectorAll( '[data-read-more]' ).forEach( function ( button ) {
+		button.addEventListener( 'click', function () {
+			var quote = button.closest( 'blockquote' );
+			var shortQuote = quote.querySelector( '[data-quote-short]' );
+			var fullQuote = quote.querySelector( '[data-quote-full]' );
+			var expanded = button.getAttribute( 'aria-expanded' ) === 'true';
+			shortQuote.classList.toggle( 'hidden', ! expanded );
+			fullQuote.classList.toggle( 'hidden', expanded );
+			button.setAttribute( 'aria-expanded', String( ! expanded ) );
+			button.textContent = button.getAttribute( expanded ? 'data-read-more-label' : 'data-read-less-label' );
 		} );
 	} );
 
